@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🦇 LIFE OS — Gotham Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<!-- CINEMATIC WALLPAPER -->
+<div class="cinematic-bg"></div>
+<div class="cloud-overlay"></div>
+<div class="rain-overlay"></div>
+<div class="lightning-flash"></div>
+
+<!-- INLINE SVG BATMOBILE -->
+<div class="css-batmobile">
+  <svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" width="100%" height="80">
+    <g fill="#0a0a0a" stroke="rgba(255,255,255,0.7)" stroke-width="1.5">
+      <!-- Lower Body -->
+      <polygon points="20,110 50,90 120,90 160,80 320,80 350,90 380,110"/>
+      <!-- Cabin -->
+      <polygon points="160,80 180,45 270,40 310,80" fill="rgba(80,180,255,0.08)"/>
+      <!-- Fins -->
+      <polygon points="120,90 90,40 50,55" fill="#0d0d0d"/>
+      <polygon points="350,90 360,60 380,70" fill="#0d0d0d"/>
+    </g>
+    <!-- Wheels -->
+    <g fill="#111" stroke="rgba(255,255,255,0.6)" stroke-width="2">
+      <circle cx="100" cy="110" r="22"/>
+      <circle cx="340" cy="110" r="22"/>
+    </g>
+    <!-- Exhaust -->
+    <ellipse cx="20" cy="100" rx="20" ry="10" fill="url(#exhaustGrad)" filter="blur(2px)"/>
+    <defs>
+      <radialGradient id="exhaustGrad">
+        <stop offset="0%" stop-color="#ff7b00" />
+        <stop offset="70%" stop-color="#ff2a00" />
+        <stop offset="100%" stop-color="transparent" />
+      </radialGradient>
+    </defs>
+  </svg>
+</div>
+
+<div id="bat-signal"></div>
+<div id="lightning"></div>
+
+<!-- GOTHAM SKYLINE -->
+<svg id="city-skyline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice">
+  <g fill="#FFE500">
+    <rect x="0" y="160" width="40" height="120"/><rect x="10" y="140" width="20" height="20"/>
+    <rect x="50" y="180" width="30" height="100"/>
+    <rect x="90" y="120" width="50" height="160"/><rect x="105" y="100" width="20" height="20"/>
+    <rect x="150" y="170" width="35" height="110"/>
+    <rect x="195" y="100" width="60" height="180"/><rect x="215" y="80" width="20" height="20"/>
+    <rect x="265" y="150" width="40" height="130"/>
+    <rect x="315" y="80" width="70" height="200"/><rect x="340" y="60" width="20" height="20"/>
+    <rect x="395" y="130" width="45" height="150"/>
+    <rect x="450" y="90" width="55" height="190"/><rect x="472" y="70" width="10" height="20"/>
+    <rect x="515" y="160" width="35" height="120"/>
+    <rect x="560" y="70" width="80" height="210"/><rect x="590" y="50" width="20" height="20"/>
+    <rect x="650" y="140" width="40" height="140"/>
+    <rect x="700" y="100" width="60" height="180"/><rect x="720" y="80" width="20" height="20"/>
+    <rect x="770" y="160" width="30" height="120"/>
+    <rect x="810" y="90" width="55" height="190"/><rect x="827" y="70" width="20" height="20"/>
+    <rect x="875" y="130" width="50" height="150"/>
+    <rect x="935" y="70" width="75" height="210"/><rect x="960" y="50" width="20" height="20"/>
+    <rect x="1020" y="150" width="40" height="130"/>
+    <rect x="1070" y="100" width="60" height="180"/><rect x="1090" y="80" width="20" height="20"/>
+    <rect x="1140" y="130" width="50" height="150"/>
+    <rect x="1200" y="80" width="70" height="200"/><rect x="1225" y="60" width="20" height="20"/>
+    <rect x="1280" y="160" width="35" height="120"/>
+    <rect x="1325" y="100" width="55" height="180"/><rect x="1342" y="80" width="20" height="20"/>
+    <rect x="1390" y="140" width="50" height="140"/>
+  </g>
+</svg>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">🦇 LIFE OS</div>
+  <div class="nav-links">
+    <a href="#morning" class="nav-link active">🌅 Morning</a>
+    <a href="#work" class="nav-link">💼 Work</a>
+    <a href="#personal" class="nav-link">🏠 Personal</a>
+    <a href="#evening" class="nav-link">🌙 Evening</a>
+    <a href="#goals" class="nav-link">🎯 Goals</a>
+    <a href="#yearly" class="nav-link">🌟 Yearly</a>
+    <a href="#projects" class="nav-link">📂 Projects</a>
+  </div>
+  <div class="nav-date" id="navDate"></div>
+  <div class="server-status">
+    <span id="serverDot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-right:6px;animation:pulse-dot 2s infinite;"></span>
+    <span id="serverLabel" style="font-size:0.72rem;color:#f59e0b;">Connecting…</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge reveal">TODAY'S MISSION</div>
+    <h1 class="hero-title reveal">Dominate<br/><span class="gradient-text">Every. Single. Day.</span></h1>
+    <p class="hero-quote reveal" id="dailyQuote"></p>
+    <div class="progress-rings reveal">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fill daily-ring" cx="60" cy="60" r="50" id="dailyRingCircle"/>
+        </svg>
+        <div class="ring-label"><span class="ring-pct" id="dailyPct">0%</span><small>Daily</small></div>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fill weekly-ring" cx="60" cy="60" r="50" id="weeklyRingCircle"/>
+        </svg>
+        <div class="ring-label"><span class="ring-pct" id="weeklyPct">0%</span><small>Weekly</small></div>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fill monthly-ring" cx="60" cy="60" r="50" id="monthlyRingCircle"/>
+        </svg>
+        <div class="ring-label"><span class="ring-pct" id="monthlyPct">0%</span><small>Monthly</small></div>
+      </div>
+    </div>
+    <div class="hero-actions reveal">
+      <a class="btn-primary" href="#morning">Start Morning Ritual ↓</a>
+      <a class="btn-ghost" href="https://notion.so/338989f918d0817395fdc71f75723aa8" target="_blank">Open Notion ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- MORNING RITUAL -->
+<section id="morning" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">🌅</span>
+    <div>
+      <h2 class="section-title">Morning Ritual</h2>
+      <p class="section-sub">Win the morning. Win the day.</p>
+    </div>
+    <a class="notion-link" href="https://notion.so/338989f918d0817cad74f9e6747e6563" target="_blank">Open in Notion ↗</a>
+  </div>
+
+  <div class="phase-grid">
+    <div class="phase-card reveal" data-phase="rise">
+      <div class="phase-header"><span class="phase-icon">🌒</span><h3>RISE <small>5:00–5:30am</small></h3></div>
+      <div class="checklist" data-group="morning-rise">
+        <label class="check-item"><input type="checkbox" data-key="m-rise-1"/><span class="checkmark"></span><span class="check-text">💧 Drink 500ml water</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-rise-2"/><span class="checkmark"></span><span class="check-text">🚫 No phone – first 30 min</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-rise-3"/><span class="checkmark"></span><span class="check-text">🪟 5 min sunlight</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-rise-4"/><span class="checkmark"></span><span class="check-text">🌬️ 5 deep breaths</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-rise-5"/><span class="checkmark"></span><span class="check-text">🧊 Cold shower finish</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-morning-rise"></div></div>
+    </div>
+
+    <div class="phase-card reveal" data-phase="ground">
+      <div class="phase-header"><span class="phase-icon">🧘</span><h3>GROUND <small>5:30–6:00am</small></h3></div>
+      <div class="checklist" data-group="morning-ground">
+        <label class="check-item"><input type="checkbox" data-key="m-gnd-1"/><span class="checkmark"></span><span class="check-text">🧘 Meditate 10 minutes</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-gnd-2"/><span class="checkmark"></span><span class="check-text">📓 Morning journal / pages</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-gnd-3"/><span class="checkmark"></span><span class="check-text">🙏 Write 3 gratitudes</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-gnd-4"/><span class="checkmark"></span><span class="check-text">💭 Set today's intention</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-morning-ground"></div></div>
+    </div>
+
+    <div class="phase-card reveal" data-phase="ignite">
+      <div class="phase-header"><span class="phase-icon">⚡</span><h3>IGNITE <small>6:00–6:30am</small></h3></div>
+      <div class="checklist" data-group="morning-ignite">
+        <label class="check-item"><input type="checkbox" data-key="m-ign-1"/><span class="checkmark"></span><span class="check-text">🏃 Exercise 20+ min</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-ign-2"/><span class="checkmark"></span><span class="check-text">🥗 High-protein breakfast</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-ign-3"/><span class="checkmark"></span><span class="check-text">📚 Read 10 pages</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-ign-4"/><span class="checkmark"></span><span class="check-text">🎵 Podcast while ready</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-morning-ignite"></div></div>
+    </div>
+
+    <div class="phase-card reveal" data-phase="plan">
+      <div class="phase-header"><span class="phase-icon">🔮</span><h3>PLAN <small>6:30–7:00am</small></h3></div>
+      <div class="checklist" data-group="morning-plan">
+        <label class="check-item"><input type="checkbox" data-key="m-pln-1"/><span class="checkmark"></span><span class="check-text">📅 Review calendar</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-pln-2"/><span class="checkmark"></span><span class="check-text">📋 Pick TOP 3 priorities</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-pln-3"/><span class="checkmark"></span><span class="check-text">✉️ Scan urgent emails</span></label>
+        <label class="check-item"><input type="checkbox" data-key="m-pln-4"/><span class="checkmark"></span><span class="check-text">🎯 Write power statement</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-morning-plan"></div></div>
+    </div>
+  </div>
+
+  <div class="top3-card reveal">
+    <h3>🎯 TODAY'S TOP 3</h3>
+    <div class="top3-list">
+      <div class="top3-item">
+        <span class="top3-num">1</span>
+        <label class="check-item big"><input type="checkbox" data-key="top3-1"/><span class="checkmark"></span><span class="check-text" contenteditable="true" data-placeholder="Your #1 priority today..."></span></label>
+      </div>
+      <div class="top3-item">
+        <span class="top3-num">2</span>
+        <label class="check-item big"><input type="checkbox" data-key="top3-2"/><span class="checkmark"></span><span class="check-text" contenteditable="true" data-placeholder="Your #2 priority..."></span></label>
+      </div>
+      <div class="top3-item">
+        <span class="top3-num">3</span>
+        <label class="check-item big"><input type="checkbox" data-key="top3-3"/><span class="checkmark"></span><span class="check-text" contenteditable="true" data-placeholder="Your #3 priority..."></span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK HUB -->
+<section id="work" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">💼</span>
+    <div>
+      <h2 class="section-title">Work Life Hub</h2>
+      <p class="section-sub">Ship. Ship. Ship.</p>
+    </div>
+    <a class="notion-link" href="https://notion.so/338989f918d08107a957f4683abd0397" target="_blank">Open in Notion ↗</a>
+  </div>
+
+  <div class="two-col">
+    <div class="glass-card reveal">
+      <h3 class="card-title">📋 Daily Standup</h3>
+      <div class="checklist" data-group="work-standup">
+        <label class="check-item"><input type="checkbox" data-key="w-std-1"/><span class="checkmark"></span><span class="check-text">✅ Logged what I completed yesterday</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-std-2"/><span class="checkmark"></span><span class="check-text">🔨 Defined what I'm doing today</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-std-3"/><span class="checkmark"></span><span class="check-text">🚧 Flagged any blockers</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-std-4"/><span class="checkmark"></span><span class="check-text">📣 Shared update with team</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-work-standup"></div></div>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="card-title">⚡ Deep Work Blocks</h3>
+      <div class="checklist" data-group="work-deep">
+        <label class="check-item"><input type="checkbox" data-key="w-dw-1"/><span class="checkmark"></span><span class="check-text">🔴 Deep Work Block 1 (7:20–9:00am)</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-dw-2"/><span class="checkmark"></span><span class="check-text">🟠 Deep Work Block 2 (9:15–11:00am)</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-dw-3"/><span class="checkmark"></span><span class="check-text">🟡 Deep Work Block 3 (11:15–12:00pm)</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-dw-4"/><span class="checkmark"></span><span class="check-text">🔵 Creative / Side Block (3:00–4:00pm)</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-work-deep"></div></div>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="card-title">🔥 Weekly Work Review</h3>
+      <div class="checklist" data-group="work-weekly" data-reset="weekly">
+        <label class="check-item"><input type="checkbox" data-key="w-wk-1"/><span class="checkmark"></span><span class="check-text">🏆 Logged 3 wins this week</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-wk-2"/><span class="checkmark"></span><span class="check-text">😤 Identified what to improve</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-wk-3"/><span class="checkmark"></span><span class="check-text">📦 Cleared carry-overs</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-wk-4"/><span class="checkmark"></span><span class="check-text">🎯 Set next week's #1 focus</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-work-weekly"></div></div>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="card-title">📚 Learning Log</h3>
+      <div class="checklist" data-group="work-learn" data-reset="weekly">
+        <label class="check-item"><input type="checkbox" data-key="w-lrn-1"/><span class="checkmark"></span><span class="check-text">🧠 Read technical article / doc</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-lrn-2"/><span class="checkmark"></span><span class="check-text">📖 Progressed on book / course</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-lrn-3"/><span class="checkmark"></span><span class="check-text">💡 Applied new learning at work</span></label>
+        <label class="check-item"><input type="checkbox" data-key="w-lrn-4"/><span class="checkmark"></span><span class="check-text">🗒️ Logged key takeaway in Notion</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-work-learn"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL HUB -->
+<section id="personal" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">🏠</span>
+    <div>
+      <h2 class="section-title">Personal Life Hub</h2>
+      <p class="section-sub">Build the foundation everything rests on.</p>
+    </div>
+    <a class="notion-link" href="https://notion.so/338989f918d081f7aa02cc7c0635fb49" target="_blank">Open in Notion ↗</a>
+  </div>
+
+  <div class="two-col">
+    <div class="glass-card reveal">
+      <h3 class="card-title">💪 Health Daily</h3>
+      <div class="checklist" data-group="health-daily">
+        <label class="check-item"><input type="checkbox" data-key="h-1"/><span class="checkmark"></span><span class="check-text">🏃 Workout complete</span></label>
+        <label class="check-item"><input type="checkbox" data-key="h-2"/><span class="checkmark"></span><span class="check-text">💧 3L water hit</span></label>
+        <label class="check-item"><input type="checkbox" data-key="h-3"/><span class="checkmark"></span><span class="check-text">🥗 Ate clean today</span></label>
+        <label class="check-item"><input type="checkbox" data-key="h-4"/><span class="checkmark"></span><span class="check-text">😴 7h+ sleep last night</span></label>
+        <label class="check-item"><input type="checkbox" data-key="h-5"/><span class="checkmark"></span><span class="check-text">🚶 10k+ steps</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-health-daily"></div></div>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="card-title">🧠 Mental Health Weekly</h3>
+      <div class="checklist" data-group="mental-weekly" data-reset="weekly">
+        <label class="check-item"><input type="checkbox" data-key="mh-1"/><span class="checkmark"></span><span class="check-text">📞 Connected with family/friends</span></label>
+        <label class="check-item"><input type="checkbox" data-key="mh-2"/><span class="checkmark"></span><span class="check-text">🎉 Did something purely fun</span></label>
+        <label class="check-item"><input type="checkbox" data-key="mh-3"/><span class="checkmark"></span><span class="check-text">🌿 Spent time in nature</span></label>
+        <label class="check-item"><input type="checkbox" data-key="mh-4"/><span class="checkmark"></span><span class="check-text">📚 Read for pleasure</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-mental-weekly"></div></div>
+    </div>
+
+    <div class="glass-card full-width reveal">
+      <h3 class="card-title">🎯 Monthly Goals Progress</h3>
+      <div class="goals-grid">
+        <div class="goal-track">
+          <div class="goal-label">🏆 Health &amp; Fitness</div>
+          <div class="goal-checks">
+            <div class="checklist" data-group="goal-health" data-reset="monthly">
+              <label class="check-item"><input type="checkbox" data-key="g-h-1"/><span class="checkmark"></span><span class="check-text">Week 1 milestone hit</span></label>
+              <label class="check-item"><input type="checkbox" data-key="g-h-2"/><span class="checkmark"></span><span class="check-text">Week 2 milestone hit</span></label>
+              <label class="check-item"><input type="checkbox" data-key="g-h-3"/><span class="checkmark"></span><span class="check-text">Week 3 milestone hit</span></label>
+              <label class="check-item"><input type="checkbox" data-key="g-h-4"/><span class="checkmark"></span><span class="check-text">Month goal achieved!</span></label>
+            </div>
+          </div>
+          <div class="phase-progress"><div class="phase-bar" id="bar-goal-health"></div></div>
+        </div>
+        <div class="goal-track">
+          <div class="goal-label">💡 Career / Skills</div>
+          <div class="checklist" data-group="goal-career" data-reset="monthly">
+            <label class="check-item"><input type="checkbox" data-key="g-c-1"/><span class="checkmark"></span><span class="check-text">Week 1 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-c-2"/><span class="checkmark"></span><span class="check-text">Week 2 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-c-3"/><span class="checkmark"></span><span class="check-text">Week 3 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-c-4"/><span class="checkmark"></span><span class="check-text">Month goal achieved!</span></label>
+          </div>
+          <div class="phase-progress"><div class="phase-bar" id="bar-goal-career"></div></div>
+        </div>
+        <div class="goal-track">
+          <div class="goal-label">💰 Finance / Personal</div>
+          <div class="checklist" data-group="goal-finance" data-reset="monthly">
+            <label class="check-item"><input type="checkbox" data-key="g-f-1"/><span class="checkmark"></span><span class="check-text">Week 1 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-f-2"/><span class="checkmark"></span><span class="check-text">Week 2 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-f-3"/><span class="checkmark"></span><span class="check-text">Week 3 milestone hit</span></label>
+            <label class="check-item"><input type="checkbox" data-key="g-f-4"/><span class="checkmark"></span><span class="check-text">Month goal achieved!</span></label>
+          </div>
+          <div class="phase-progress"><div class="phase-bar" id="bar-goal-finance"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENING REVIEW -->
+<section id="evening" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">🌙</span>
+    <div>
+      <h2 class="section-title">Evening Review</h2>
+      <p class="section-sub">Reflect. Calibrate. Recharge.</p>
+    </div>
+    <a class="notion-link" href="https://notion.so/338989f918d081599322f639c9e92469" target="_blank">Open in Notion ↗</a>
+  </div>
+
+  <div class="two-col">
+    <div class="glass-card reveal">
+      <h3 class="card-title">🌒 Shutdown Protocol</h3>
+      <div class="checklist" data-group="evening-shut">
+        <label class="check-item"><input type="checkbox" data-key="e-s-1"/><span class="checkmark"></span><span class="check-text">✅ Top 3 reviewed &amp; checked</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-s-2"/><span class="checkmark"></span><span class="check-text">📝 3 wins logged</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-s-3"/><span class="checkmark"></span><span class="check-text">🎯 Tomorrow's #1 written</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-s-4"/><span class="checkmark"></span><span class="check-text">💻 Laptop closed by 5pm</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-evening-shut"></div></div>
+    </div>
+
+    <div class="glass-card reveal">
+      <h3 class="card-title">🌙 Wind-Down</h3>
+      <div class="checklist" data-group="evening-wind">
+        <label class="check-item"><input type="checkbox" data-key="e-w-1"/><span class="checkmark"></span><span class="check-text">📱 Phone on DND</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-w-2"/><span class="checkmark"></span><span class="check-text">📚 Read (not scroll)</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-w-3"/><span class="checkmark"></span><span class="check-text">🧘 10 min stretch</span></label>
+        <label class="check-item"><input type="checkbox" data-key="e-w-4"/><span class="checkmark"></span><span class="check-text">😴 Lights out by 10:30pm</span></label>
+      </div>
+      <div class="phase-progress"><div class="phase-bar" id="bar-evening-wind"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS OVERVIEW -->
+<section id="goals" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">🎯</span>
+    <div>
+      <h2 class="section-title">90-Day Mission</h2>
+      <p class="section-sub">Three goals. Maximum intensity.</p>
+    </div>
+  </div>
+  <div class="mission-cards">
+    <div class="mission-card reveal" style="--accent:#a855f7">
+      <div class="mission-badge">Q2 2026</div>
+      <h3>🏆 Health &amp; Fitness</h3>
+      <p class="mission-desc" contenteditable="true" data-key="goal-health-text">Click to define your 90-day health goal…</p>
+      <div class="mission-progress-wrap">
+        <div class="mission-bar-track"><div class="mission-bar" id="mb-health" style="--c:#a855f7"></div></div>
+        <span id="mb-health-pct">0%</span>
+      </div>
+    </div>
+    <div class="mission-card reveal" style="--accent:#f59e0b">
+      <div class="mission-badge">Q2 2026</div>
+      <h3>💡 Career / Skills</h3>
+      <p class="mission-desc" contenteditable="true" data-key="goal-career-text">Click to define your 90-day career goal…</p>
+      <div class="mission-progress-wrap">
+        <div class="mission-bar-track"><div class="mission-bar" id="mb-career" style="--c:#f59e0b"></div></div>
+        <span id="mb-career-pct">0%</span>
+      </div>
+    </div>
+    <div class="mission-card reveal" style="--accent:#10b981">
+      <div class="mission-badge">Q2 2026</div>
+      <h3>💰 Finance</h3>
+      <p class="mission-desc" contenteditable="true" data-key="goal-finance-text">Click to define your 90-day finance goal…</p>
+      <div class="mission-progress-wrap">
+        <div class="mission-bar-track"><div class="mission-bar" id="mb-finance" style="--c:#10b981"></div></div>
+        <span id="mb-finance-pct">0%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YEARLY GOALS -->
+<section id="yearly" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">🌟</span>
+    <div>
+      <h2 class="section-title">2026 Yearly Goals</h2>
+      <p class="section-sub">Six pillars. One legendary year.</p>
+    </div>
+    <a class="notion-link" href="https://notion.so" target="_blank">Open in Notion ↗</a>
+  </div>
+  <div id="yearly-goals-grid" class="projects-grid">
+    <div class="projects-loading"><div class="loading-dots"><span></span><span></span><span></span></div><p>Loading yearly goals…</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-header reveal">
+    <span class="section-emoji">📂</span>
+    <div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Build. Track. Ship. Everything synced to Notion.</p>
+    </div>
+    <button class="btn-add-project" onclick="openAddProject()">＋ New Project</button>
+  </div>
+
+  <div id="projects-loading" class="projects-loading">
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+    <p>Loading from Notion…</p>
+  </div>
+
+  <div id="projects-grid" class="projects-grid"></div>
+</section>
+
+<!-- ADD PROJECT MODAL -->
+<div id="modal-project" class="modal-overlay" onclick="closeModal('modal-project')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 class="modal-title">📂 New Project</h3>
+    <div class="modal-field"><label>Name</label><input id="pj-name" type="text" placeholder="My awesome project" class="modal-input"/></div>
+    <div class="modal-field">
+      <label>Category</label>
+      <select id="pj-cat" class="modal-input">
+        <option>💼 Work</option><option>🏠 Personal</option>
+        <option>🏋️ Health</option><option>📚 Learning</option><option>💰 Finance</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Priority</label>
+      <select id="pj-priority" class="modal-input">
+        <option>🔥 Critical</option><option>⚡ High</option>
+        <option selected>📌 Medium</option><option>💤 Low</option>
+      </select>
+    </div>
+    <div class="modal-field"><label>Due Date</label><input id="pj-due" type="date" class="modal-input"/></div>
+    <div class="modal-field"><label>Description</label><textarea id="pj-desc" class="modal-input" rows="2" placeholder="What's this project about?"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-project')">Cancel</button>
+      <button class="btn-modal-submit" onclick="submitProject()">Create Project →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div id="modal-task" class="modal-overlay" onclick="closeModal('modal-task')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 class="modal-title" id="modal-task-title">✅ New Task</h3>
+    <div class="modal-field"><label>Task Name</label><input id="tk-name" type="text" placeholder="What needs to be done?" class="modal-input"/></div>
+    <div class="modal-field">
+      <label>Priority</label>
+      <select id="tk-priority" class="modal-input">
+        <option>🔥 Critical</option><option>⚡ High</option>
+        <option selected>📌 Medium</option><option>💤 Low</option>
+      </select>
+    </div>
+    <div class="modal-field"><label>Due Date</label><input id="tk-due" type="date" class="modal-input"/></div>
+    <input type="hidden" id="tk-project-id"/>
+    <input type="hidden" id="tk-parent-id"/>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal('modal-task')">Cancel</button>
+      <button class="btn-modal-submit" onclick="submitTask()">Add Task →</button>
+    </div>
+  </div>
+</div>
+
+<!-- BATMAN GUIDE -->
+<div id="batman-guide">
+  <div id="batman-avatar" title="Click for Batman's wisdom">🦇</div>
+  <div id="batman-speech">
+    <button class="guide-toggle" id="guide-toggle">[hide]</button>
+    <div id="batman-quote-text">Initializing mission briefing…</div>
+    <div id="batman-quote-source">— BATMAN</div>
+  </div>
+</div>
+
+<div id="confetti-container"></div>
+<div id="toast"></div>
+
+<footer>
+  <p>🦇 LIFE OS — Built for <strong>Ritesh</strong> · <span id="footerDate"></span></p>
+  <div class="footer-links">
+    <a href="https://notion.so/338989f918d0817395fdc71f75723aa8" target="_blank">🏠 Notion Home</a>
+    <a href="https://notion.so/338989f918d081a0820ecaa5565bf95a" target="_blank">⏰ Day Planner</a>
+    <a href="https://notion.so/338989f918d08107a957f4683abd0397" target="_blank">💼 Work Hub</a>
+    <a href="http://localhost:5001" target="_blank">⚡ Live Dashboard</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
